@@ -20,7 +20,7 @@ classifiers = [
 [project.optional-dependencies]
 dev = [
     "ruff==0.17.7",
-    "ty==0.0.89",
+    "ty==1.4.0",
 ]
 
 [project.scripts]
