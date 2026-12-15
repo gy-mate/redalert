@@ -59,7 +59,8 @@ To develop on it, install the dev tools and run the checks:
 
 ```bash
 uv sync --extra dev
-uv run black src              # format
+uv run ruff format src        # format
+uv run ruff check src         # lint
 uv run ty check src           # type-check
 ```
 
