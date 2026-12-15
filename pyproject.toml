@@ -1,6 +1,6 @@
 [project]
 name = "redalert"
-version = "1.0.0"
+version = "1.1.0"
 description = "Monitor the Hungarian National Blood Transfusion Service (OVSZ) blood stock and alert on Telegram when a blood type runs low."
 readme = "README.md"
 requires-python = ">=3.10"
