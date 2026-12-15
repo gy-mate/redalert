@@ -3,6 +3,8 @@
 import argparse
 import sys
 
+import requests
+
 from redalert import scraper, telegram
 from redalert.scraper import StockLevel
 
@@ -98,7 +100,7 @@ def send_alert(low: list[StockLevel], threshold: int, dry_run: bool) -> int:
     except telegram.TelegramConfigError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
-    except Exception as exc:  # Telegram API/network failure
+    except requests.RequestException as exc:  # Telegram API/network failure
         print(f"error: failed to send Telegram message: {exc}", file=sys.stderr)
         return 1
 
@@ -117,7 +119,7 @@ def main(argv: list[str] | None = None) -> int:
 
     try:
         html = scraper.fetch_html(args.url)
-    except Exception as exc:  # network/HTTP failure
+    except requests.RequestException as exc:  # network/HTTP failure
         print(f"error: failed to download {args.url}: {exc}", file=sys.stderr)
         return 1
 
